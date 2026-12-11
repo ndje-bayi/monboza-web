@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin" />
+    <title>MonBoza - Sign Up</title>
+    <link rel="stylesheet" href="{{url_for('static', path='css/create_account.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', path='css/page_transition.css')}}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 16 172 172' width='172' height='172' role='img' aria-label='MonBoza mark'%3E%3Ctitle%3EMonBoza%3C/title%3E%3Ccircle cx='92' cy='92' r='66' fill='none' stroke='%231F5C3A' stroke-width='10'/%3E%3Cline x1='140' y1='140' x2='176' y2='176' stroke='%23E0A526' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M56 80 L92 54 L128 80' fill='none' stroke='%231F5C3A' stroke-opacity='0.35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M92 136 L92 106' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 C92 94 72 90 60 84' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 C92 94 112 90 124 84' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 L92 66' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z' fill='%232F8A4A'/%3E%3Cpath d='M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z' fill='%235BAA3C'/%3E%3Ccircle cx='56' cy='80' r='13' fill='%232F8A4A'/%3E%3Ccircle cx='128' cy='80' r='13' fill='%235BAA3C'/%3E%3Ccircle cx='92' cy='54' r='15' fill='%23E0A526'/%3E%3Ccircle cx='92' cy='48.5' r='2.6' fill='%2317301F'/%3E%3Cline x1='92' y1='53' x2='92' y2='61' stroke='%2317301F' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <noscript>
+        <style>
+            noscript + form.login-form {
+                display: none;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <div class="page-container">
+        
+        <main class="main-container">
+    
+            <section class="left-section">
+    
+                <div class="logo-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="262" height="50" role="img" aria-label="MonBoza logo">
+                        <title>MonBoza</title>
+                        <text x="73" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
+                        <g transform="translate(-1 101.9) scale(0.432)">
+                            <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
+                            <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
+                            <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
+                            <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
+                            <circle cx="128" cy="80" r="13" fill="#17301F"/>
+                            <circle cx="92" cy="54" r="15" fill="#E0A526"/>
+                            <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
+                            <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+    
+                <div class="promo-content">
+    
+                    <div class="promo-text">
+                        <h1>
+                            Information and trust<br>
+                            <span>grow</span><br>
+                            <span>greener pastures...</span>
+                        </h1>
+                    </div>
+    
+                    <!-- <div class="image-composition">
+    
+                        <div class="emoji">🌱🌾</div>
+    
+                        <div class="story-card">
+                            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&auto=format&fit=crop" alt="Friends">
+    
+                            <div class="story-time">◷ 16:45</div>
+    
+                            <div class="story-indicators">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+    
+                        <div class="cooler-card">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&auto=format&fit=crop" alt="Outdoor cooler">
+                        </div>
+    
+                        <div class="music-card">
+                            <div class="star-icon">♥</div>
+                            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=400&auto=format&fit=crop" alt="DJ playing music">
+    
+                            <div class="fake-line"></div>
+                            <div class="fake-line short"></div>
+                        </div>
+    
+                        <div class="profile-card">
+                            <img src="{{url_for('static', path='splash-images/image-1.jpg')}}" alt="Profile">
+                        </div>
+    
+                        <div class="heart" role="img" aria-label="Trust">🤝</div>
+    
+                    </div> -->
+                    
+                    <div class="agri-collage" id="agriCollage">
+    
+                        <div class="product-layer" id="productLayer"></div>
+    
+                        <div class="profile-layer" id="profileLayer"></div>
+    
+                    </div>
+                </div>
+    
+            </section>
+    
+            <section class="right-section">
+    
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 172 172" width="100" height="100" role="img" aria-label="MonBoza mark">
+                    <title>MonBoza</title>
+                    <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
+                    <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
+                    <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
+                    <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
+                    <circle cx="128" cy="80" r="13" fill="#5BAA3C"/>
+                    <circle cx="92" cy="54" r="15" fill="#E0A526"/>
+                    <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
+                    <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+    
+                <div class="form-container">
+    
+                    <h3>Create your MonBoza account</h3>
+    
+                    <noscript>
+                        <div class="js-disabled">
+                            <p>Ooops! It seems JavaScript is disable on this navigator.</p>
+                            <p>Unfortunately, MonBoza depends heavily on JavaScript to pre-process your data for an account creation.</p>
+                            <p>Indeed this might be a design flaw </p>
+                        </div>
+                    </noscript>
+    
+                    <form class="login-form">
+                        <label for="full-name">Tell us your full name in the order in which it is written in the legal document you are going to provide hereafter.</label>
+                        <p>Your full name will</p>
+                        <ul>
+                            <li>
+                                Not be disclosed to the public onless you approve it
+                            </li>
+                            <li>
+                                Be use in the contracts you will sign in the course of your activities on MonBoza
+                            </li>
+                        </ul>
+                        <input
+                            type="text"
+                            id="full-name"
+                            placeholder="Entrer your full name here"
+                            autocomplete="off"
+                            autofocus
+                        >
+    
+                        <button type="button" class="login-button">Next</button>
+    
+                    </form>
+    
+                </div>
+    
+            </section>
+    
+        </main>
+    
+        <footer class="footer">
+            <a href="{{url_for('market_place')}}">Back to Market Place</a>
+            <a href="#">Company</a>
+            <a href="#">Program</a>
+            <a href="#">Terms &amp; Policies</a>
+            <span class="copyright"> &copy; 2026 NBH-Labs</span>
+        </footer>
+
+    </div>
+
+    
+
+    <script src="{{url_for('static', path='js/animation.js')}}"></script>
+    <script src="{{url_for('static', path='js/account_creation.js')}}"></script>
+    <script src="{{url_for('static', path='js/authentication_gate_image_collage.js')}}"></script>
+</body>
+</html>

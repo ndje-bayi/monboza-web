@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="524" height="90" role="img" aria-label="MonBoza logo">
+  <title>MonBoza</title>
+  <text x="63" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="100" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
+  <g transform="translate(-1 101.9) scale(0.432)">
+    <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
+    <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
+    <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
+    <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
+    <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
+    <circle cx="128" cy="80" r="13" fill="#5BAA3C"/>
+    <circle cx="92" cy="54" r="15" fill="#E0A526"/>
+    <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
+    <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

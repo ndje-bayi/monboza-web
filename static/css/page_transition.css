@@ -1,0 +1,81 @@
+/* ============================================================
+   PAGE TRANSITIONS — cross-browser safe
+   ============================================================ */
+
+/* Feature 1: opt-in for Chromium's native View Transitions.
+   Firefox / Safari ignore this block entirely — that's fine,
+   they just won't get the cross-document transition. */
+@view-transition {
+  navigation: auto;
+}
+
+/* Feature 2: only define the pseudo-element animations
+   where the browser actually understands them. Wrapping in
+   @supports prevents any parser weirdness in older engines. */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root) {
+    animation: fade-out 1s ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: fade-in 1s ease-out both;
+  }
+}
+
+/* ── keyframes ─────────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    /* use translate3d for GPU acceleration + broad support;
+       keep the shift small so layout doesn't jump at the end */
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0);
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY — respect reduced motion
+   ------------------------------------------------------------
+   Instead of nuking *every* animation with !important (which
+   breaks unrelated UI), we:
+     1. shorten durations to near-zero
+     2. replace the translate with a simple fade so the
+        content is still readable (opacity animations are
+        considered "safe" under reduced-motion guidance)
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Only target elements that actually use view-transition
+     animations — leave the rest of the app alone. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  /* Safety net for browsers WITHOUT view-transition support
+     that still apply your own transitions elsewhere */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
