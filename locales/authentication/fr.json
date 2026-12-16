@@ -1,0 +1,37 @@
+{
+    "slogan":"L'information et la confiance<br><span>font grandir</span><br><span>de nouvelles perspectives...</span>",
+    "create_account":"Créez votre compte MonBoza",
+    "log_in": "Connectez-vous à votre compte MonBoza",
+    "noscript_message":"<p>Oups ! Il semble que JavaScript soit désactivé sur ce navigateur.</p><p>Malheureusement, MonBoza dépend fortement de JavaScript pour prétraiter vos données lors de l'authentification de votre compte.</p><p>En effet, cela pourrait constituer une faille de conception.</p>",
+    "market_place":"Market place",
+    "company":"L'Entreprise",
+    "program":"Programmes",
+    "terms": "Conditions &amp; politiques",
+    "copy right" : "Tous droits réservés.",
+    "full_name_label" : "Veuillez saisir vos noms et prénoms dans le même ordre que celui indiqué sur le document officiel que vous fournirez ultérieurement.",
+    "full_name_policy": "Votre nom complet ne sera pas :",
+    "full_name_policy_1": "Divulgué publiquement, sauf si vous décidez de le rendre public vous-même.",
+    "full_name_policy_2": "Utilisé dans les contrats que vous serez amené à signer dans le cadre de vos activités sur MonBoza.",
+    "continue": "Continuer",
+    "contact_info_label":"Comment pouvons-nous vous contacter ?",
+    "contact_info_policy":"Vos coordonnées ne seront pas :",
+    "contact_info_policy_1":"Divulguées au public, sauf si vous en décidez autrement.",
+    "contact_info_policy_2":"Utilisées autrement que comme moyen de communication pour vous envoyer un code ou un lien servant de second facteur d'authentification après la saisie de votre mot de passe.",
+    "back":"Retour",
+    "password_creation":"Créez votre mot de passe",
+    "password_rule":"Pour des raisons de sécurité, votre mot de passe doit :",
+    "password_rule_1":"Contenir au moins 8 caractères.",
+    "password_rule_2": "Contenir au minimum : une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial.",
+    "password_rule_3": "Ne pas être un mot du dictionnaire (nous vérifions uniquement les dictionnaires français et anglais. Il vous appartient d'éviter les mots issus d'autres dictionnaires).",
+    "password_rule_4": "Ne pas figurer dans la liste des mots de passe compromis.",
+    "create_account_button": "Créer un compte",
+    "create_account_page_title": "Inscription",
+
+    "js":{
+        "field required":"Ce champ est obligatoire !",
+        "full name format": "Veuillez saisir au moins deux noms.",
+        "contact missing":"Veuillez saisir une adresse e-mail ou un numéro de téléphone valide.",
+        "registration failed.":"Échec de l'inscription.",
+        "registration successful!":"Inscription réussie !"
+    }
+}

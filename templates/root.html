@@ -1,0 +1,126 @@
+{#
+  Context expected from the FastAPI route:
+    t              Translator object            (falls back to "en")
+    path              "" | "/marche" ...     language-neutral path, no language prefix
+    page_title        optional               e.g. "Tomates fraîches"
+    page_description  optional               overrides the default description
+    og_image          optional               absolute URL of a 1200x630 image
+#}
+
+{% set site_url = 'https://monboza.com' %}
+{% set lang = t.lang or 'en' %}
+{% set is_fr = lang == 'fr' %}
+{% set path = path | default('') %}
+{% set canonical = site_url ~ '/' ~ lang ~ path %}
+
+{% set home_title = 'MonBoza Cameroun | Marché agricole, transport et crowdfunding' if is_fr
+else 'MonBoza Cameroon | Farm Marketplace, Transport & Crowdfunding' %}
+{% set home_description = 'Achetez et vendez maïs, plantains, tomates, piments et manioc, louez un tracteur, réservez un transport et financez des projets agricoles au Cameroun.' if is_fr
+else 'Buy and sell maize, plantains, tomatoes, peppers and cassava, rent a tractor, book transport and fund farming projects across Cameroon.' %}
+
+{% set title = (page_title ~ ' | ' ~ home_title) if page_title else home_title %}
+{% set description = page_description or home_description %}
+{% set image = og_image or (site_url ~ '/static/img/og-monboza.jpg') %}
+
+
+<!DOCTYPE html>
+
+<html lang="{{ lang }}">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="view-transition" content="same-origin" />
+
+        <title>{{ title }}</title>
+        <meta name="description" content="{{ description }}">
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+        <meta name="theme-color" content="#fff">
+
+        {# One canonical per language version, pointing to itself #}
+        <link rel="canonical" href="{{ canonical }}">
+
+        {# Each language has its own URL; every version lists all versions, itself included #}
+        <link rel="alternate" hreflang="fr" href="{{ site_url }}/fr{{ path }}">
+        <link rel="alternate" hreflang="en" href="{{ site_url }}/en{{ path }}">
+        <link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ path or '/' }}">
+
+        {# Open Graph #}
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="MonBoza">
+        <meta property="og:url" content="{{ canonical }}">
+        <meta property="og:locale" content="{{ 'fr_FR' if is_fr else 'en_US' }}">
+        <meta property="og:locale:alternate" content="{{ 'en_US' if is_fr else 'fr_FR' }}">
+        <meta property="og:title" content="{{ title }}">
+        <meta property="og:description" content="{{ description }}">
+        <meta property="og:image" content="{{ image }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="{{ 'MonBoza - marché agricole au Cameroun' if is_fr else 'MonBoza - farm marketplace in Cameroon' }}">
+
+        {# X/Twitter falls back to the og: tags above for everything else #}
+        <meta name="twitter:card" content="summary_large_image">
+
+        {# Icons: real files, so search engines can fetch them (data: URIs are ignored) #}
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 16 172 172' width='172' height='172' role='img' aria-label='MonBoza mark'%3E%3Ctitle%3EMonBoza%3C/title%3E%3Ccircle cx='92' cy='92' r='66' fill='none' stroke='%231F5C3A' stroke-width='10'/%3E%3Cline x1='140' y1='140' x2='176' y2='176' stroke='%23E0A526' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M56 80 L92 54 L128 80' fill='none' stroke='%231F5C3A' stroke-opacity='0.35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M92 136 L92 106' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 C92 94 72 90 60 84' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 C92 94 112 90 124 84' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 L92 66' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z' fill='%232F8A4A'/%3E%3Cpath d='M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z' fill='%235BAA3C'/%3E%3Ccircle cx='56' cy='80' r='13' fill='%232F8A4A'/%3E%3Ccircle cx='128' cy='80' r='13' fill='%235BAA3C'/%3E%3Ccircle cx='92' cy='54' r='15' fill='%23E0A526'/%3E%3Ccircle cx='92' cy='48.5' r='2.6' fill='%2317301F'/%3E%3Cline x1='92' y1='53' x2='92' y2='61' stroke='%2317301F' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+        
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="{{url_for('static', path='css/page_transition.css')}}">
+        
+        {# <link rel="apple-touch-icon" href="/static/apple-touch-icon.png"> #}
+
+        {% block extra_head %}
+        {% endblock %}
+
+        {% set ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "@id": site_url ~ "/#organization",
+                    "name": "MonBoza",
+                    "url": site_url,
+                    "logo": site_url ~ "/static/img/logo-512.png",
+                    "description": home_description,
+                    "areaServed": {"@type": "Country", "name": "Cameroon"}
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": site_url ~ "/#website",
+                    "url": site_url,
+                    "name": "MonBoza",
+                    "inLanguage": lang,
+                    "publisher": {"@id": site_url ~ "/#organization"}
+                }
+            ]
+        } %}
+        <script type="application/ld+json">{{ ld | tojson }}</script>
+        <script type="application/json" id="translator-data"> {{ t.to_js | tojson}} </script>
+        <script> 
+
+            class Translator {
+                constructor(data) {
+                    this._translation = data;
+                }
+                render(key){
+                    return this._translation[key] || "";
+                }
+            }
+            const data = JSON.parse(document.querySelector('#translator-data').textContent);
+            const t = new Translator(data);
+            
+        </script>
+    </head>
+
+    <body>
+
+        {% block body %}
+        {% endblock %}
+
+        <script src="{{request.url_for('static', path='js/animation.js')}}"></script>
+        
+    </body>
+
+</html>

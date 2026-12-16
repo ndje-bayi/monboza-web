@@ -25,8 +25,8 @@ body {
 
 .main-container {
     display: flex;
-    align-items: flex-start;
     flex: 1 1 fit-content;
+    align-items: center;
 }
 
 .left-section {
@@ -34,6 +34,9 @@ body {
     position: relative;
     overflow: show;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 }
 
 .left-section::-webkit-scrollbar {
@@ -57,11 +60,11 @@ body {
 }
 
 .promo-text {
-    padding-left: 16px;
     align-self: center;
     z-index: 10000;
     background-color: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(50px);
+    margin-top: 50px;
 }
 
 .promo-text h1 {
@@ -216,8 +219,8 @@ body {
     margin:100px 1rem 1rem 1rem;
     border-radius: 16px;
     position: relative;
-    height: fit-content;
-    flex: 0 0 fit-content;
+    flex: 0 1 auto;
+    isolation: isolate;
 }
 
 .right-section svg{
@@ -228,6 +231,16 @@ body {
     background-color: rgba(255, 255, 255, 0.7);
     border-radius: 15px;
     backdrop-filter: blur(50px);
+    z-index: 100;
+}
+.right-section h3 {
+    margin-top: 40px;
+    font-family:Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    text-align: center;
+    line-height: 1.5;
 }
 
 noscript {
@@ -242,17 +255,13 @@ noscript {
 .form-container {
     width: 100%;
     max-width: 510px;
+    height: calc(100% - 100px);
     margin: auto;
-    margin-top: 100px;
+    overflow: auto;
 }
 
-.form-container h3 {
-    font-family:Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 22px;
-    text-align: center;
-    line-height: 1.5;
+.form-container::-webkit-scrollbar {
+    width: 0px;
 }
 
 .login-form {
@@ -267,6 +276,7 @@ noscript {
     align-self: flex-start;
     font-family:Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif;
     font-size: 14px;
+    padding: 14px 0;
 }
 
 
@@ -310,6 +320,7 @@ noscript {
     padding: 0 15px;
     font-size: 16px;
     outline: none;
+    margin: 20px 0;
 }
 
 .login-form input:focus {
@@ -318,6 +329,14 @@ noscript {
 
 .login-form input::placeholder {
     color: #606770;
+}
+
+.button-container{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    flex-direction: row-reverse;
 }
 
 .login-button {
@@ -333,9 +352,57 @@ noscript {
     transition: transform .3s ease;
 }
 
+.login-button:nth-child(2){
+    background-color: brown;
+}
+
+.login-button:nth-child(2):hover{
+    background-color: rgb(111, 27, 27);
+}
+
 .login-button:hover {
     background: #0a3f95;
     transform: translateY(-2px);
+}
+
+#registrationForm {
+    position: relative;
+    overflow: hidden;
+}
+
+[data-step] {
+    display: none;
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+[data-step].active {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+    animation: slideIn 0.4s ease forwards;
+}
+
+@keyframes slideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-step].active {
+        animation: none;
+    }
+
 }
 
 .footer {
@@ -403,9 +470,6 @@ footer a:hover {
         height: 610px;
         background-color: rgba(255, 255, 255, .8);
         backdrop-filter: blur(50px);
-    }
-    .footer{
-        margin-top: 100px;
     }
 }
 

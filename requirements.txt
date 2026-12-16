@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+dnspython
+httpx
+email-validator
+cachetools
+pydantic
+jinja2

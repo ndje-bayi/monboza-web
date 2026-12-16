@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="524" height="90" role="img" aria-label="MonBoza logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 100" width="352" height="50" role="img" aria-label="MonBoza logo">
   <title>MonBoza</title>
-  <text x="63" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="100" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
+  <text x="63" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
   <g transform="translate(-1 101.9) scale(0.432)">
     <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
     <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>

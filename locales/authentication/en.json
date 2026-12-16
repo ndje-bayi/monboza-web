@@ -1,0 +1,46 @@
+{
+    "slogan":"Information and trust<br><span>grow</span><br><span>greener pastures...</span>",
+    "create_account":"Create your MonBoza account",
+    "log_in": "Log into your Monboza account",
+    "noscript_message":"<p>Ooops! It seems JavaScript is disable on this navigator.</p><p>Unfortunately, MonBoza depends heavily on JavaScript to pre-process your data for an account authentication.</p><p>Indeed this might be a design flaw </p>",
+    "market_place":"Market Place",
+    "company":"Company",
+    "program":"Programs",
+    "terms": "Terms &amp; Policies",
+    "copy right" : "All rights reserved.",
+    "full_name_label" : "Tell us your full name in the order in which it is written in the legal document you are going to provide hereafter.",
+    "full_name_policy": "Your full name will",
+    "full_name_policy_1": "Not be disclosed to the public onless you publish it yourself",
+    "full_name_policy_2": "Be use in the contracts you will sign in the course of your activities on MonBoza",
+    "continue": "Continue",
+    "contact_info_label":"How can we reach you?",
+    "contact_info_policy":"Your contact information will",
+    "contact_info_policy_1":"Not be disclosed to the public onless you decide otherwise",
+    "contact_info_policy_2":"Be use as the medium through which we will send you a code or link as the second factor authentication after your password",
+    "back":"Come Back",
+    "password_creation":"Create your password",
+    "password_rule":"For security reasons, your password must",
+    "password_rule_1":"Be at least 8 characters long",
+    "password_rule_2": "Include at least: one Upper case letter, one lower case letter, one digit, and one spacial character",
+    "password_rule_3": "Not be a word in the dictionary (We are enforcing only the English and French dictionaries. It is on you to avoid words of other dictionaries)",
+    "password_rule_4": "Not be in the list of leaked password",
+    "create_account_button": "Create account",
+    "create_account_page_title": "Sign up",
+
+    "js":{
+        "field required":"This field is required!",
+        "full name format": "We are expecting you to have at least two names",
+        "contact missing":"Enter a valid email address or phone number.",
+        "registration failed.":"Registration failed.",
+        "registration successful!":"Registration successful!",
+
+
+
+        "type":"This field requires a string!",
+        "too_short":"Please lengthen this text to at least 5 characters long!",
+        "too_long":"Please shorten this text to at most 100  characters long!",
+        "invalid_char":"Please remove non alphabetic and non punctuation characters!",
+        "no_letters":"We are expecting your name to have some letters",
+        "bad_punctuation":"Please fix the puctuation of your name"
+    }
+}
