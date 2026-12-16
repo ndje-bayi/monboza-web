@@ -17,7 +17,7 @@
             type="text"
             id="full-name"
             name="full_name"
-            placeholder="Entrer your full name here"
+            placeholder="{{t.render('full name placeholder')}}"
             autocomplete="off"
             data-validate="full-name"
             autofocus
@@ -48,7 +48,7 @@
             type="text"
             name="contact"
             id="contact-info"
-            placeholder="Email address or phone number"
+            placeholder="{{t.render('contact placeholder')}}"
             data-validate="email-or-phone"
             autocomplete="off"
             required
@@ -92,7 +92,7 @@
         <input
             type="password"
             name="password"
-            placeholder="Create a password"
+            placeholder="{{t.render('password 1 placeholder')}}"
             minlength="8"
             autocomplete="off"
             required
@@ -102,7 +102,7 @@
         <input 
             type="password"
             name="password-confirm"
-            placeholder="Confirm your password"
+            placeholder="{{t.render('password 2 placeholder')}}"
             autocomplete="off"
             required
             id="password-2"

@@ -187,6 +187,7 @@ class RegistrationWizard {
                 step.inert = true;
             }
         });
+        this.targetStep.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     validateStep(index) {

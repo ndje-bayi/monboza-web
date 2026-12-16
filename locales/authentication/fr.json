@@ -17,7 +17,7 @@
     "contact_info_policy":"Vos coordonnées ne seront pas :",
     "contact_info_policy_1":"Divulguées au public, sauf si vous en décidez autrement.",
     "contact_info_policy_2":"Utilisées autrement que comme moyen de communication pour vous envoyer un code ou un lien servant de second facteur d'authentification après la saisie de votre mot de passe.",
-    "back":"Retour",
+    "back":"Retourner",
     "password_creation":"Créez votre mot de passe",
     "password_rule":"Pour des raisons de sécurité, votre mot de passe doit :",
     "password_rule_1":"Contenir au moins 8 caractères.",
@@ -26,12 +26,22 @@
     "password_rule_4": "Ne pas figurer dans la liste des mots de passe compromis.",
     "create_account_button": "Créer un compte",
     "create_account_page_title": "Inscription",
+    "full name placeholder":"Saisissez votre nom complet ici",
+    "contact placeholder":"Adresse e-mail ou numéro de téléphone",
+    "password 1 placeholder":"Créez votre mot de passe",
+    "password 2 placeholder":"Confirmez votre mot de passe",
 
     "js":{
         "field required":"Ce champ est obligatoire !",
         "full name format": "Veuillez saisir au moins deux noms.",
         "contact missing":"Veuillez saisir une adresse e-mail ou un numéro de téléphone valide.",
         "registration failed.":"Échec de l'inscription.",
-        "registration successful!":"Inscription réussie !"
+        "registration successful!":"Inscription réussie !",
+        "type":"Ce champ doit contenir une chaîne de caractères !",
+        "too_short":"Veuillez saisir un texte d'au moins 5 caractères !",
+        "too_long":"Veuillez raccourcir ce texte à 100 caractères maximum !",
+        "invalid_char":"Veuillez supprimer les caractères autres que les lettres et les signes de ponctuation !",
+        "no_letters":"Votre nom doit contenir au moins quelques lettres.",
+        "bad_punctuation":"Veuillez corriger la ponctuation de votre nom."
     }
 }

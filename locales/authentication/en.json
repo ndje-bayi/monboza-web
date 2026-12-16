@@ -26,6 +26,11 @@
     "password_rule_4": "Not be in the list of leaked password",
     "create_account_button": "Create account",
     "create_account_page_title": "Sign up",
+    "full name placeholder":"Entrer your full name here",
+    "contact placeholder":"Email address or phone number",
+    "password 1 placeholder":"Create a password",
+    "password 2 placeholder":"Confirm your password",
+
 
     "js":{
         "field required":"This field is required!",
@@ -33,9 +38,6 @@
         "contact missing":"Enter a valid email address or phone number.",
         "registration failed.":"Registration failed.",
         "registration successful!":"Registration successful!",
-
-
-
         "type":"This field requires a string!",
         "too_short":"Please lengthen this text to at least 5 characters long!",
         "too_long":"Please shorten this text to at most 100  characters long!",
