@@ -10,42 +10,46 @@
 {% endblock %}
 
 {% block body %}
-    <header>
-        <div class="container header-content">
-            <div class="logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="262" height="50" role="img" aria-label="MonBoza logo">
-                    <title>MonBoza</title>
-                    <text x="73" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
-                    <g transform="translate(-1 101.9) scale(0.432)">
-                        <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
-                        <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
-                        <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
-                        <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
-                        <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
-                        <circle cx="128" cy="80" r="13" fill="#17301F"/>
-                        <circle cx="92" cy="54" r="15" fill="#E0A526"/>
-                        <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
-                        <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
-                    </g>
-                </svg>
-            </div>
-            <nav class="nav-links">
-                <a href="#" class="active"><i class="fa-solid fa-house"></i> {{t.render('home')}}</a>
-                <a href="{{request.url_for('market_place')}}"><i class="fa-solid fa-store"></i> {{t.render('market')}}</a>
-                <a href="#"><i class="fa-solid fa-layer-group"></i> {{t.render('services')}}</a>
-                <a href="#"><i class="fa-solid fa-circle-info"></i> {{t.render('about')}} MonBoza</a>
-            </nav>
-            <div class="header-actions">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <button class="btn btn-outline">{{t.render('log in')}}</button>
-                <a href="{{request.url_for('create_account', lang=t.lang or 'en')}}" class="btn btn-primary">{{t.render('sign up')}}</a>
-            </div>
+    <header class="container header-content">
+
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="262" height="50" role="img" aria-label="MonBoza logo">
+                <title>MonBoza</title>
+                <text x="73" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
+                <g transform="translate(-1 101.9) scale(0.432)">
+                    <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
+                    <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
+                    <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
+                    <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
+                    <circle cx="128" cy="80" r="13" fill="#17301F"/>
+                    <circle cx="92" cy="54" r="15" fill="#E0A526"/>
+                    <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
+                    <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+            </svg>
         </div>
+
+        <nav class="nav-links">
+            <a href="#" class="active"><i class="fa-solid fa-house"></i> {{t.render('home')}}</a>
+            <a href="{{request.url_for('market_place')}}"><i class="fa-solid fa-store"></i> {{t.render('market')}}</a>
+            <a href="#"><i class="fa-solid fa-layer-group"></i> {{t.render('services')}}</a>
+            <a href="#"><i class="fa-solid fa-circle-info"></i> {{t.render('about')}} MonBoza</a>
+        </nav>
+
+        <div class="header-actions">
+            <label for="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            </label>
+            <button class="btn btn-outline">{{t.render('log in')}}</button>
+            <a href="{{request.url_for('create_account', lang=t.lang or 'en')}}" class="btn btn-primary">{{t.render('sign up')}}</a>
+        </div>
+   
     </header>
     {% block page%}
         <section class="hero">
@@ -72,7 +76,7 @@
 
         <div class="container search-section">
             <div class="search-box">
-                <input type="text" placeholder="{{t.render('search placeholder')}}...">
+                <input type="text" placeholder="{{t.render('search placeholder')}}..." id="search-bar">
                 <button class="btn btn-primary">{{t.render('search')}}</button>
             </div>
         </div>
@@ -177,7 +181,7 @@
                     <!-- Product 4 -->
                     <div class="product-card">
                         <div class="product-img">
-                            <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=400&auto=format&fit=crop" alt="Agricultural tractor">
+                            <img src="https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?q=80&w=1073&auto=format&fit=crop" alt="Agricultural tractor">
                             <button class="fav-btn"><i class="fa-solid fa-heart"></i></button>
                         </div>
                         <div class="product-info">
@@ -194,7 +198,7 @@
                     <!-- Product 5 -->
                     <div class="product-card">
                         <div class="product-img">
-                            <img src="https://images.unsplash.com/photo-1596292227742-7f7a23b1e784?q=80&w=400&auto=format&fit=crop" alt="Cassava">
+                            <img src="https://images.unsplash.com/photo-1757281096972-10fd02b0f5ea?q=80&w=1170&auto=format&fit=crop" alt="Cassava">
                             <button class="fav-btn"><i class="fa-solid fa-heart"></i></button>
                         </div>
                         <div class="product-info">
@@ -363,7 +367,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; {{copy_right}} NBH-Labs. {{t.render('copy right')}}
+                &copy; {{get_copy_right()}} NBH-Labs. {{t.render('copy right')}}
             </div>
         </div>
     </footer>

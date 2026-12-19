@@ -2,7 +2,7 @@ class RegistrationWizard {
 
     constructor(form) {
         this.form = form;
-
+        this.header = document.querySelector('#form-purpose');
         this.steps = Array.from(
             form.querySelectorAll("[data-step]")
         );
@@ -187,7 +187,7 @@ class RegistrationWizard {
                 step.inert = true;
             }
         });
-        this.targetStep.scrollTo({ top: 0, behavior: "smooth" });
+        this.header?.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     validateStep(index) {
