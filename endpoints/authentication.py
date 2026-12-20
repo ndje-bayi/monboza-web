@@ -17,10 +17,7 @@ async def authentication_home(request:Request):
         url=request.url_for('create_account')
     )
 
-@authentication.get(
-    "/create-account", 
-    name='create_account',
-    response_class=HTMLResponse)
+@authentication.get("/create-account", name='create_account',response_class=HTMLResponse)
 async def create_account(request: Request):
     translator = Translator('authentication')
     await translator.set_language(request)

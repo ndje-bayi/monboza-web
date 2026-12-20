@@ -1,0 +1,55 @@
+:root {
+    --primary-green: #0f7a40;
+    --dark-green: #0a5129;
+    --light-green: #e8f5e9;
+    --text-dark: #1f2937;
+    --text-gray: #6b7280;
+    --bg-light: #f9fafb;
+    --white: #ffffff;
+    --border-color: #e5e7eb;
+    --font-main: 'Poppins', sans-serif;
+    --bg: #ffffff;
+    --ink: #1d2320;
+    --muted: #5c6661;
+    --disc: #f3f4f2;
+    --line: #e4e7e3;
+    --brand: #2f6b3a;
+    --hot: #f2480c;
+    --trend: #1769d1;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before, 
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { 
+    -webkit-text-size-adjust: 100%; 
+}
+
+body { 
+    margin: 0; 
+    background: var(--bg); 
+    color: var(--ink); 
+    font-family: var(--font); 
+    font-size: 15px; 
+    line-height: 1.4; 
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+}
+
+ul { 
+    list-style: none; 
+}
+
+img { 
+    max-width: 100%; 
+    display: block; 
+}

@@ -37,7 +37,7 @@
 
         <nav class="nav-links">
             <a href="#" class="active"><i class="fa-solid fa-house"></i> {{t.render('home')}}</a>
-            <a href="{{request.url_for('market_place')}}"><i class="fa-solid fa-store"></i> {{t.render('market')}}</a>
+            <a href="{{request.url_for('market_place', lang=t.lang or 'en')}}"><i class="fa-solid fa-store"></i> {{t.render('market')}}</a>
             <a href="#"><i class="fa-solid fa-layer-group"></i> {{t.render('services')}}</a>
             <a href="#"><i class="fa-solid fa-circle-info"></i> {{t.render('about')}} MonBoza</a>
         </nav>
@@ -352,7 +352,6 @@
                 </div>
                 
                 <div class="footer-links">
-                    <a href="#">{{t.render('home')}}</a>
                     <a href="{{request.url_for('market_place', lang=t.lang or '')}}">{{t.render('market')}}</a>
                     <a href="#">{{t.render('services')}}</a>
                     <a href="#">{{t.render('about')}} Monboza</a>
@@ -367,7 +366,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; {{get_copy_right()}} NBH-Labs. {{t.render('copy right')}}
+                &copy; {{get_copy_right()}} NBH-labs. {{t.render('copy right')}}
             </div>
         </div>
     </footer>

@@ -1,299 +1,122 @@
-<!DOCTYPE html>
+{%extends 'root.html'%}
 
-<html lang="en">
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ url_for('static', path='css/market_place.css') }}">
+{% endblock %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="view-transition" content="same-origin" />
-  <link rel="stylesheet" href="{{url_for('static', path='css/page_transition.css')}}">
-  <link rel="stylesheet" href="{{url_for('static', path='css/market_place.css')}}">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 16 172 172' width='172' height='172' role='img' aria-label='MonBoza mark'%3E%3Ctitle%3EMonBoza%3C/title%3E%3Ccircle cx='92' cy='92' r='66' fill='none' stroke='%231F5C3A' stroke-width='10'/%3E%3Cline x1='140' y1='140' x2='176' y2='176' stroke='%23E0A526' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M56 80 L92 54 L128 80' fill='none' stroke='%231F5C3A' stroke-opacity='0.35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M92 136 L92 106' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 C92 94 72 90 60 84' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 C92 94 112 90 124 84' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 106 L92 66' fill='none' stroke='%231F5C3A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z' fill='%232F8A4A'/%3E%3Cpath d='M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z' fill='%235BAA3C'/%3E%3Ccircle cx='56' cy='80' r='13' fill='%232F8A4A'/%3E%3Ccircle cx='128' cy='80' r='13' fill='%235BAA3C'/%3E%3Ccircle cx='92' cy='54' r='15' fill='%23E0A526'/%3E%3Ccircle cx='92' cy='48.5' r='2.6' fill='%2317301F'/%3E%3Cline x1='92' y1='53' x2='92' y2='61' stroke='%2317301F' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <title>MonBoza - {{page_title}}</title>
-</head>
+{% block body %}
 
-<body>
+    {# Item format: "slug|emoji fallback|badge|image-id" where badge is hot, trending or empty. #}
 
-  <aside class="sidebar">
+    {% set sections = [
+        {"id": "popular", "items": "maize|🌽|hot|1634467524884-897d0af5e104,cassava|🥔||1764143914716-3524db64940e,tomatoes|🍅|hot|1769489023745-5d4effc83b9e,fresh_fish|🐟|trending|1498654200943-1088dd4438ae,cocoa|🍫||1663904459101-78345f6b8300,tractors|🚜|hot|1783917131968-db105832cdf8,seeds|🌱|trending|1523348837708-15d4a09cfac2"},
+        {"id": "cereals", "items": "maize|🌽||1634467524884-897d0af5e104,rice|🌾||1686820740687-426a7b9b2043,sorghum|🌾||1758356860542-a2df92aad294,millet|🌾||1788240371020-c5ceadce05d6,groundnuts|🥜||1788631983310-2815338237fe,soybeans|🫘||1639843606783-b2f9c50a7468,beans|🫘||1599579085809-4edbc35cee01"},
+        {"id": "fruits_veg", "items": "tomatoes|🍅||1769489023745-5d4effc83b9e,onions|🧅||1580201092675-a0a6a6cafbb1,peppers|🌶️||1601648764658-cf37e8c89b70,plantain|🍌||1669128351671-181d1ca87f7a,pineapples|🍍||1550828520-4cb496926fc9,mangoes|🥭||1519096845289-95806ee03a1a,avocados|🥑||1590005024862-6b67679a29fb"},
+        {"id": "roots", "items": "cassava|🥔||1764143914716-3524db64940e,yams|🍠||1757283961582-ab596b0ca595,cocoyam|🥔||1774125360222-c930b562126c,sweet_potatoes|🍠||1744659749700-c4213f840355,potatoes|🥔||1518977676601-b53f82aba655,ginger|🫚||1635008388183-04ea0313c5d1,garlic|🧄||1540148426945-6cf22a6b2383"},
+        {"id": "cash_crops", "items": "cocoa|🍫||1663904459101-78345f6b8300,coffee|☕||1447933601403-0c6688de566e,palm_oil|🌴||1781453639385-e8ea9571ca56,cotton|☁️||1762112464284-db2e871a9f4f,rubber|🌳||1679321750278-1606c0d1ec9e,penja_pepper|⚫||,cashew|🌰||1726771517475-e7acdd34cd8a"},
+        {"id": "livestock", "items": "cattle|🐄||1596733430284-f7437764b1a9,goats|🐐||1760490871792-7332f7299792,sheep|🐑||1602027438676-ad64751bdbc1,pigs|🐖||1655307550020-3eb7efdef723,poultry|🐔||1589922583749-6b8473a85048,eggs|🥚||1639194335563-d56b83f0060c,rabbits|🐇||1777060971398-d1c72a00932a"},
+        {"id": "fish", "items": "fresh_fish|🐟||1498654200943-1088dd4438ae,smoked_fish|🐟||1767290712220-2892948dcdd7,catfish|🐟||1621479076998-e69850ce4f90,tilapia|🐟||1783408355128-c6a45a91c130,shrimp|🦐||1674066625481-8cffd7cf5aac,fingerlings|🐠||1770653210996-61608f8a6fc3,fish_feed|🥣||1757670919588-1fe3b3df3dfa"},
+        {"id": "inputs", "items": "seeds|🌱||1523348837708-15d4a09cfac2,fertilizers|🧪||1637500980709-6e65a6c2418a,pesticides|🧴||1593999094742-4f5280054b23,animal_feed|🥣||1775259608525-cf332eaf89d3,seedlings|🌿||1649058799638-e841b3ad7ae1,hand_tools|⛏️||1671040690726-b78261eff126,greenhouses|🏡||1524486361537-8ad15938e1a3"},
+        {"id": "equipment", "items": "tractors|🚜||1783917131968-db105832cdf8,irrigation_pumps|💧||1632627254970-07f261b1f82e,sprayers|🧴||1713952160156-bb59cac789a9,tillers|⚙️||1756402751986-15f343b1437f,harvesters|🌾||1625586891428-65bb5d6f743c,grain_dryers|♨️||1672676005588-f40dabcf9f38,processing_machines|🏭||1632959788203-904c5a3c1e6b"},
+        {"id": "services", "items": "transport|🚚||1742858492775-8f58f645aa12,equipment_rental|🛠️||1753657907974-e01680f8e1ee,crowdfunding|🤝||1579621970563-ebec7560ff3e,cold_storage|❄️||1741274955640-d3df122a86e5,packaging|📦||1766040923580-16ad32fae8b4,insurance|🛡️||1579621970588-a35d0e7ab9b6,training|🎓||1620969910995-4bbe4eaa32c1"}
+    ] %}
 
-    <div class="logo-row">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="524" height="90" role="img" aria-label="MonBoza logo">
-            <title>MonBoza</title>
-            <text x="63" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="100" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
-            <g transform="translate(-1 101.9) scale(0.432)">
-                <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
-                <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
-                <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
-                <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
-                <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
-                <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
-                <circle cx="128" cy="80" r="13" fill="#5BAA3C"/>
-                <circle cx="92" cy="54" r="15" fill="#E0A526"/>
-                <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
-                <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
-            </g>
-        </svg>
-    </div>
-
-    <div class="search-wrapper">
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/>
-        </svg>
-        <input type="text" placeholder="Search">
-      </div>
-    </div>
-
-    <ul class="nav-list">
-      <li class="nav-item active">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 10V20H20V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M3 9L5 4H19L21 9C21 10.1 20.1 11 19 11C17.9 11 17 10.1 17 9C17 10.1 16.1 11 15 11C13.9 11 13 10.1 13 9C13 10.1 12.1 11 11 11C9.9 11 9 10.1 9 9C9 10.1 8.1 11 7 11C5.9 11 5 10.1 5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M9 20V14H15V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
-        <span>Market place</span>
-      </li>
-      <li class="nav-item">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-          <rect x="7" y="9" width="6" height="2" fill="currentColor"/>
-          <rect x="7" y="13" width="10" height="2" fill="currentColor"/>
-          <circle cx="17" cy="9" r="1" fill="currentColor"/>
-        </svg>
-        <span>News</span>
-      </li>
-      <li class="nav-item">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M12 14C7.58 14 4 16.79 4 20H20C20 16.79 16.42 14 12 14Z"/>
-        </svg>
-        <span>Following</span>
-      </li>
-      <li class="nav-item">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="9" cy="8" r="3.5"/>
-          <path d="M2.5 20C2.5 16.69 5.19 14 8.5 14H9.5C12.81 14 15.5 16.69 15.5 20V21H2.5V20Z"/>
-          <path d="M16 4.7C18.12 5.17 19.5 7.07 19.5 9.25C19.5 11.1 18.47 12.72 16.94 13.48C19.61 14.19 21.5 16.73 21.5 19.5V21H17.5V20C17.5 17.85 16.73 15.88 15.43 14.4C17.1 13.24 18 11.33 18 9.25C18 7.5 17.26 5.88 16 4.7Z"/>
-        </svg>
-        <span>Followers</span>
-      </li>
-      <li class="nav-item">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
-          <circle cx="18" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
-          <circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M8.7 10.65L15.3 7.35M8.7 13.35L15.3 16.65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span>Connections</span>
-      </li>
-      <li class="nav-item">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 16V4M12 4L7 9M12 4L17 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M5 15V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span>Upload</span>
-      </li>
-      <li class="nav-item">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M12 14C7.58 14 4 16.79 4 20H20C20 16.79 16.42 14 12 14Z"/>
-        </svg>
-        <span>Profile</span>
-      </li>
-    </ul>
-    
-    <div class="btn-sidebar">
-      <span>Have you an account?</span>
-      <a href="#" class="login-btn">Login</a>
-    </div>
-
-    <div class="btn-sidebar">
-      <span>Don't you have an account?</span>
-      <a href="{{request.url_for('create_account')}}" class="sign-up-btn">Sign Up</a>
-    </div>
-
-    <hr class="sidebar-divider">
-
-    <div class="sidebar-footer">
-      <a href="{{request.url_for('home')}}">Company</a>
-      <a href="#">Program</a>
-      <a href="#">Terms &amp; Policies</a>
-      <div class="copyright"> &copy; 2026 NBH-Labs</div>
-    </div>
-  </aside>
-
-  <main class="main-content">
-
-    <div class="categories-bar">
-      <span class="category-item all-btn active">All</span>
-      <span class="category-item">Tuber</span>
-      <span class="category-item">Leafs</span>
-      <span class="category-item">Fruits</span>
-      <span class="category-item">Meat</span>
-      <span class="category-item">Fish</span>
-      <span class="category-item">Life stocks</span>
-      <span class="category-item">Health</span>
-      <span class="category-item">Logistics</span>
-      <span class="category-item">Equipments</span>
-      <span class="category-item">Technology</span>
-      <span class="category-item">Services</span>
-      <span class="category-item">Support</span>
-      <span class="category-item">Education</span>
-      <span class="category-item">Companies</span>
-      <span class="category-item">Groups</span>
-      <span class="category-item">People</span>
-      <span class="category-item">GICs</span>
-    </div>
-
-    <div class="post-grid">
-
-      <div class="post-card large">
-        <div class="thumbnail-wrapper bg-img-1">
-          
-          <img src="https://picsum.photos/800/450?random=1" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            41.2K
-          </div>
+    <header class="topbar">
+        <div class="logo-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 101 524 90" width="262" height="50" role="img" aria-label="MonBoza logo">
+                <title>MonBoza</title>
+                <text x="73" y="181" font-family="Outfit, 'Poppins', 'Segoe UI', Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-2" fill="#17301F">Mon<tspan fill="#2F8A4A">Boza</tspan></text>
+                <g transform="translate(-1 101.9) scale(0.432)">
+                    <circle cx="92" cy="92" r="66" fill="none" stroke="#1F5C3A" stroke-width="10"/>
+                    <line x1="140" y1="140" x2="176" y2="176" stroke="#E0A526" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M56 80 L92 54 L128 80" fill="none" stroke="#1F5C3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M92 136 L92 106" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 C92 94 72 90 60 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 C92 94 112 90 124 84" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 106 L92 66" fill="none" stroke="#1F5C3A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M92 128 C82 128 76 122 75 112 C85 112 92 118 92 128 Z" fill="#2F8A4A"/>
+                    <path d="M92 128 C102 128 108 122 109 112 C99 112 92 118 92 128 Z" fill="#5BAA3C"/>
+                    <circle cx="56" cy="80" r="13" fill="#2F8A4A"/>
+                    <circle cx="128" cy="80" r="13" fill="#17301F"/>
+                    <circle cx="92" cy="54" r="15" fill="#E0A526"/>
+                    <circle cx="92" cy="48.5" r="2.6" fill="#17301F"/>
+                    <line x1="92" y1="53" x2="92" y2="61" stroke="#17301F" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+            </svg>
         </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=10" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">AFRO 225 TV</span>
-            <span class="post-caption">Trending Nigerian Movies</span>
-          </div>
+        <form class="search" action="#" method="get" role="search">
+            <input type="search" name="q" placeholder="{{ t.render('search_placeholder') }}" aria-label="{{ t.render('search_label') }}">
+            <button type="submit">{{ t.render("search_button") }}</button>
+        </form>
+        <div class="header-actions">
+            <a href="#" class="btn btn-outline">{{t.render('log_in')}}</a>
+            <a href="{{request.url_for('create_account', lang=t.lang or 'en')}}" class="btn btn-primary">{{t.render('sign_up')}}</a>
         </div>
-      </div>
+    </header>
 
-      <!-- Card 2 -->
-      <div class="post-card">
-        <div class="thumbnail-wrapper bg-img-2">
-          <img src="https://picsum.photos/400/225?random=2" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            73.2K
-          </div>
-        </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=11" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">Trending Naija Movies</span>
-            <span class="post-caption">#nollywood #africanmovies</span>
-          </div>
-        </div>
-      </div>
+    <main class="page">
+        <h1 class="visually-hidden">{{ t.render("page_heading") }}</h1>
 
-      <!-- Card 3 -->
-      <div class="post-card">
-        <div class="thumbnail-wrapper bg-img-3">
-          <img src="https://picsum.photos/400/225?random=3" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            225.8K
-          </div>
-        </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=12" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">Nura Milan</span>
-            <span class="post-caption">#comedy #funny</span>
-          </div>
-        </div>
-      </div>
+        {% for section in sections %}
+        {% set sid = "section-" ~ section.id %}
+            <section class="category-section" data-collapsible>
+                <div class="section-head">
+                    <h2>
+                    <button type="button" class="toggle" aria-expanded="true" aria-controls="{{ sid }}">
+                        <span>{{ t.render("section_" ~ section.id) }}</span>
+                        <svg class="chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="visually-hidden">{{ t.render("toggle_hint") }}</span>
+                    </button>
+                    </h2>
+                    {% if section.id != "popular" %}
+                    <a class="browse" href="/market?section={{ section.id }}">{{ t.render("browse_section") }}</a>
+                    {% endif %}
+                </div>
 
-      <!-- Card 4 -->
-      <div class="post-card">
-        <div class="thumbnail-wrapper bg-img-4">
-          <img src="https://picsum.photos/400/225?random=4" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            14.9K
-          </div>
-        </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=13" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">ismaeil 🇵🇸</span>
-            <span class="post-caption">#street #vlog</span>
-          </div>
-        </div>
-      </div>
+                <div class="section-body" id="{{ sid }}">
+                    <ul class="grid">
+                        {% for raw in section["items"].split(",") %}
+                            {% set slug, emoji, badge, photo = raw.split("|") %}
+                            <li>
+                                <a class="tile" href="/market?category={{ slug }}">
+                                    <span class="disc">
+                                        <span class="fallback" aria-hidden="true">{{ emoji }}</span>
+                                        <img src="https://images.unsplash.com/photo-{{photo}}?q=80&w=1170&auto=format&fit=crop"
+                                            alt="" loading="lazy" onerror="this.remove()">
+                                        {% if badge == "hot" %}
+                                            <span class="badge badge-hot" title="{{ t.render('badge_hot') }}">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2c1 4-2 5-3.5 8C7 12.500 6 14 6 16a6 6 0 0 0 12 0c0-2.500-1.500-4.500-3-6 0 2-1 3-2 3 .800-3 .500-7-1-11z"/></svg>
+                                            <span class="visually-hidden">{{ t.render("badge_hot") }}</span>
+                                            </span>
+                                        {% elif badge == "trending" %}
+                                            <span class="badge badge-trending" title="{{ t.render('badge_trending') }}">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
+                                            <span class="visually-hidden">{{ t.render("badge_trending") }}</span>
+                                            </span>
+                                        {% endif %}
+                                    </span>
+                                    <span class="label">{{ t.render("cat_" ~ slug) }}</span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        {% endfor %}
+    </main>
 
-      <!-- Card 5 -->
-      <div class="post-card">
-        <div class="thumbnail-wrapper bg-img-5">
-          <img src="https://picsum.photos/400/225?random=5" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            17.3K
-          </div>
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="{{request.url_for('home', lang=t.lang or 'en')}}">{{t.render('home')}}</a>
+            <a href="#">{{t.render('services')}}</a>
+            <a href="#">{{t.render('about')}} Monboza</a>
         </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=14" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">Zak</span>
-            <span class="post-caption">#animation #3d</span>
-          </div>
-        </div>
-      </div>
+        <p>{{ t.render("footer_text", copyright=get_copy_right()) }}</p>
+    </footer>
 
-      <!-- Card 6 -->
-      <div class="post-card">
-        <div class="thumbnail-wrapper bg-img-6">
-          <img src="https://picsum.photos/400/225?random=6" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            122.6K
-          </div>
-        </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=15" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">Gup Shup To...</span>
-            <span class="post-caption">#desert #adventure</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 7 -->
-      <div class="post-card">
-        <div class="thumbnail-wrapper bg-img-1">
-          <img src="https://picsum.photos/400/225?random=7" alt="thumbnail" onerror="this.style.display='none'">
-          <div class="likes-overlay">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            14.5K
-          </div>
-        </div>
-        <div class="post-info">
-          <div class="avatar">
-            <img src="https://picsum.photos/40/40?random=16" alt="avatar" onerror="this.style.display='none'">
-          </div>
-          <div class="post-meta">
-            <span class="username">Reality Story...</span>
-            <span class="post-caption">#street #life</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-  </main>
-
-  <script src="{{url_for('static', path='js/animation.js')}}"></script>
-</body>
-</html>
+    <script src="{{ url_for('static', path='js/collapse.js') }}" defer></script>
+    </body>
+    </html>
+{% endblock %}

@@ -1,7 +1,9 @@
+from functools import wraps
 import json
 from pathlib import Path
 
 from fastapi import Request, HTTPException
+from starlette.responses import HTMLResponse
 
 import asyncio
 
@@ -77,3 +79,11 @@ class Translator:
         await self._load_translation(lang)
         self.lang = lang
 
+def get_translator(page:str) -> Translator:
+    async def wrapper(request: Request) -> Translator:
+        translator = Translator(page)
+        await translator.set_language(request)
+        return translator
+    return wrapper
+
+        
