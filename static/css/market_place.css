@@ -1,4 +1,3 @@
-
 img { 
     display: block; 
 }
@@ -26,7 +25,6 @@ img {
 
 .logo-container{
     flex: 0;
-    
 }
 
 .search { 
@@ -69,6 +67,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-around;
+    justify-self: center;
 }
 
 .btn{
@@ -190,7 +189,7 @@ img {
     margin: 0;
     padding: 14px 0 6px;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
     gap: 26px 10px;
 }
 
@@ -226,11 +225,11 @@ img {
 }
 
 .disc img,
-.disc .fallback {
+.disc .fallback{
     grid-area: 1 / 1;
 }
 
-.disc img {
+.disc img{
     display: block;
     width: 98px;
     height: 98px;
@@ -259,6 +258,7 @@ img {
 
 #section-popular .grid{
     gap: 26px 26px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
 }
 
 #section-popular .grid .tile {
@@ -350,15 +350,45 @@ img {
     color: var(--dark-green);
 }
 
-@media (max-width: 1100px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (max-width: 760px) {
-  .topbar { flex-wrap: wrap; gap: 10px; }
-  .search { order: 3; flex-basis: 100%; max-width: none; }
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 8px; }
-  .disc { width: 84px; height: 84px; }
-  .fallback { font-size: 36px; }
+@media (max-width:1140px){
+    .topbar{
+        justify-content: center;
+    }
+    .logo-container{
+        justify-self:left;
+    }
+    .search { 
+        order: 3; 
+        flex-basis: 100%;
+        justify-self: center;
+    }
 }
+
+@media (max-width: 760px) {
+    .topbar { 
+        gap: 10px; 
+    }
+    .search{
+        max-width: none;
+    }
+    .grid { 
+        gap: 22px 8px;
+    }
+    .disc { 
+        width: 84px; 
+        height: 84px; 
+    }
+    .fallback {
+        font-size: 36px; 
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .section-body, .chevron { transition: none; }
-  .is-collapsed .section-body > .grid { transition: none; }
+  .section-body, 
+  .chevron { 
+        transition: none; 
+    }
+  .is-collapsed .section-body > .grid { 
+        transition: none; 
+    }
 }
